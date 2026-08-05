@@ -123,20 +123,45 @@ export function Home() {
       {/* Featured Work Teaser */}
       <section className="py-24 bg-secondary/30 border-t border-border">
         <div className="container px-4 md:px-6 mx-auto text-center">
-          <h2 className="font-serif text-3xl md:text-5xl font-bold mb-12">Recent Masterpieces</h2>
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-12">
-            {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="aspect-square overflow-hidden rounded-lg relative group cursor-pointer">
+          <h2 className="font-serif text-3xl md:text-5xl font-bold mb-4">Recent Masterpieces</h2>
+          <p className="text-muted-foreground max-w-xl mx-auto mb-12">
+            A glimpse into the latest custom creations crafted by our resident artists.
+          </p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6 mb-12">
+            {[
+              {
+                title: "Shadow Realism Portrait",
+                style: "Realism",
+                src: "https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?q=80&w=800&auto=format&fit=crop"
+              },
+              {
+                title: "Bold Serpent & Dagger",
+                style: "Traditional",
+                src: "https://images.unsplash.com/photo-1562962230-16e4623d36e6?q=80&w=800&auto=format&fit=crop"
+              },
+              {
+                title: "Botanical Fine Line",
+                style: "Linework",
+                src: "https://images.unsplash.com/photo-1611501275019-9b5cda994e8d?q=80&w=800&auto=format&fit=crop"
+              },
+              {
+                title: "Abstract Grunge Zine",
+                style: "Xerox Grunge",
+                src: "https://images.unsplash.com/photo-1550684376-efcbd6e3f031?q=80&w=800&auto=format&fit=crop"
+              }
+            ].map((item, i) => (
+              <Link key={i} to="/portfolio" className="aspect-square overflow-hidden rounded-xl relative group cursor-pointer border border-border/50 block">
                 <img
-                  src={`https://images.unsplash.com/photo-1562962230-16e4623d36e6?q=80&w=800&auto=format&fit=crop&sig=${i}`}
-                  alt={`Tattoo work ${i}`}
+                  src={item.src}
+                  alt={item.title}
                   className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
                   referrerPolicy="no-referrer"
                 />
-                <div className="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-center justify-center">
-                  <span className="text-white font-serif font-medium tracking-widest uppercase text-sm">View</span>
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex flex-col items-center justify-end p-6 text-center">
+                  <span className="text-primary font-semibold text-xs tracking-widest uppercase mb-1">{item.style}</span>
+                  <span className="text-white font-serif font-semibold text-base">{item.title}</span>
                 </div>
-              </div>
+              </Link>
             ))}
           </div>
           <Button asChild variant="outline" size="lg">
